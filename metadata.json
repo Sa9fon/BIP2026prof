@@ -1,0 +1,5 @@
+{
+  "name": "Remix: ISCTE EcoCup Manager",
+  "description": "A sustainable campus management system for tracking eco-friendly cup usage, awarding points, and managing business partnerships.",
+  "requestFramePermissions": []
+}

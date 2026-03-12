@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  
+  --color-neon: #39ff14;
+  --color-dark-bg: #050505;
+  --color-dark-surface: #0a0a0a;
+  --color-dark-card: #111111;
+  --color-off-white: #f5f5f5;
+  
+  --radius-premium: 12px;
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    @apply bg-dark-bg text-off-white font-body antialiased;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-dark-surface border border-white/5 rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-500 overflow-hidden;
+  }
+  
+  .premium-button {
+    @apply relative overflow-hidden rounded-2xl font-bold transition-all duration-500 active:scale-95 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2;
+  }
+  
+  .neon-glow {
+    @apply shadow-[0_0_30px_rgba(57,255,20,0.15)];
+  }
+  
+  .neon-border {
+    @apply border border-neon/20 hover:border-neon/50 transition-all duration-500;
+  }
+
+  .subheading {
+    @apply text-[10px] font-bold uppercase tracking-[0.3em] text-off-white/30;
+  }
+}
