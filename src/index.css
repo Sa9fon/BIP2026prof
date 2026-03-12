@@ -50,3 +50,8 @@
     @apply text-[10px] font-bold uppercase tracking-[0.3em] text-off-white/30;
   }
 }
+
+  /* This forces 'fixed' elements to stay inside our phone container */
+.max-w-\[430px\] {
+  transform: translateZ(0);
+}
