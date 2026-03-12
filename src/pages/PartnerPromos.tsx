@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Tag, PlusCircle, Eye, CheckCircle2, LayoutDashboard, CreditCard, User, ChevronRight, Search, Filter } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowLeft, Tag, PlusCircle, Eye, CheckCircle2, LayoutDashboard, CreditCard, User, Trash2, Search, Filter } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export const PartnerPromos: React.FC = () => {
   const navigate = useNavigate();
 
-  const promos = [
+  const [promos, setPromos] = useState([
     {
       id: 1,
       title: 'Free Coffee with 5 Cups',
@@ -34,7 +34,13 @@ export const PartnerPromos: React.FC = () => {
       status: 'Paused',
       expiry: 'Paused'
     }
-  ];
+  ]);
+  const [deleteTarget, setDeleteTarget] = useState<number | null>(null);
+
+  const handleDelete = (id: number) => {
+    setPromos(prev => prev.filter(p => p.id !== id));
+    setDeleteTarget(null);
+  };
 
   return (
     <div className="min-h-screen bg-dark-bg text-off-white flex flex-col font-body">
@@ -140,18 +146,64 @@ export const PartnerPromos: React.FC = () => {
                   >
                     Edit Promo
                   </motion.button>
-                  <motion.button 
+                  <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-14 h-14 bg-neon text-dark-bg rounded-2xl flex items-center justify-center transition-all shadow-lg shadow-neon/20"
+                    onClick={() => setDeleteTarget(promo.id)}
+                    className="w-14 h-14 bg-red-500/10 text-red-500 hover:bg-red-500/20 rounded-2xl flex items-center justify-center transition-all border border-red-500/20"
                   >
-                    <ChevronRight className="w-6 h-6" />
+                    <Trash2 className="w-6 h-6" />
                   </motion.button>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Delete Confirmation Modal */}
+        <AnimatePresence>
+          {deleteTarget !== null && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black/90 backdrop-blur-md"
+                onClick={() => setDeleteTarget(null)}
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="relative w-full max-w-sm bg-dark-card border border-white/10 rounded-[2rem] p-8 space-y-6 shadow-2xl"
+              >
+                <div className="flex flex-col items-center text-center gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
+                    <Trash2 className="w-8 h-8 text-red-500" />
+                  </div>
+                  <h3 className="text-xl font-display font-bold">Delete Promo?</h3>
+                  <p className="text-sm text-white/40">This action cannot be undone. The promo and all its data will be permanently removed.</p>
+                </div>
+                <div className="flex gap-4">
+                  <motion.button
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setDeleteTarget(null)}
+                    className="flex-1 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-sm font-bold border border-white/5 transition-all"
+                  >
+                    Cancel
+                  </motion.button>
+                  <motion.button
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleDelete(deleteTarget)}
+                    className="flex-1 py-4 bg-red-500 hover:bg-red-600 text-white rounded-2xl text-sm font-bold transition-all"
+                  >
+                    Delete
+                  </motion.button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
       </main>
 
       {/* Bottom Nav */}
